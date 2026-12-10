@@ -1,0 +1,13 @@
+{
+  "functions": {
+    "api/image.js": { "includeFiles": "fonts/*.ttf" },
+    "api/display.js": { "includeFiles": "fonts/*.ttf" }
+  },
+  "rewrites": [
+    { "source": "/d/:k/api/:fn", "destination": "/api/:fn?k=:k" },
+    { "source": "/d/:k/img/:name", "destination": "/api/image?k=:k" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }, { "key": "Referrer-Policy", "value": "no-referrer" }] }
+  ]
+}

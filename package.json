@@ -1,0 +1,29 @@
+{
+  "name": "note4c-planner",
+  "version": "1.0.0",
+  "description": "冰箱贴计划表：手机语音输入，NOTE4C 四色墨水屏显示",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yunningtang/note4c-planner.git"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/yunningtang/note4c-planner/issues"
+  },
+  "homepage": "https://github.com/yunningtang/note4c-planner#readme",
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "devDependencies": {
+    "esptool-js": "^0.7.1"
+  }
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>给 NOTE4C 刷固件</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  main { max-width: 640px; }
+  ol.steps { padding: 0; list-style: none; counter-reset: s; }
+  ol.steps > li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+  ol.steps > li h2 { color: var(--ink); font-size: 17px; }
+  ol.steps > li h2::before { content: counter(s) ". "; }
+  progress { width: 100%; height: 14px; margin-top: 10px; }
+  .warn { background: #fff3c4; border: 1.5px solid var(--ink); border-radius: var(--radius); padding: 12px 14px; }
+  code { background: #f1ead9; padding: 2px 6px; border-radius: 6px; word-break: break-all; }
+  #log { background: #1d1b16; color: #e9e4d6; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; padding: 10px; border-radius: 10px; height: 160px; overflow: auto; white-space: pre-wrap; }
+  button[disabled] { opacity: .4; cursor: not-allowed; }
+  .ok { color: #1a7f37; font-weight: 600; }
+  .bad { color: var(--red); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>给 NOTE4C 刷固件</h1>
+  <p class="hint">用电脑上的 Chrome 或 Edge 打开本页（手机和 Safari 不行）。只适用于 <b>ZECTRIX NOTE4C（四色屏）</b>，黑白的 NOTE4 不能刷。</p>
+  <p id="unsupported" class="warn" hidden>这个浏览器不支持连接 USB 串口。请换成电脑上的 Chrome 或 Edge。</p>
+
+  <ol class="steps">
+    <li>
+      <h2>连接设备</h2>
+      <p>用能传数据的 USB-C 线把 NOTE4C 接到电脑，点下面的按钮，在弹出的列表里选带 <b>USB JTAG</b> 或 <b>ESP32</b> 字样的那一项。</p>
+      <p class="hint">连不上时：按住正面的圆形按键不放，用针戳一下左侧的 RESET 小孔，再松开圆形按键，然后重新点连接。</p>
+      <button id="connect" class="primary">连接设备</button>
+      <p id="chip" class="hint"></p>
+    </li>
+    <li>
+      <h2>备份原厂固件</h2>
+      <p>把设备里现有的全部内容（16MB）存成一个文件，需要几分钟。<b>请保存好这个文件</b>，以后想恢复原样就靠它。</p>
+      <button id="backup" disabled>开始备份</button>
+      <progress id="backupBar" value="0" max="1" hidden></progress>
+      <p id="backupMsg" class="hint"></p>
+    </li>
+    <li>
+      <h2>刷入新固件</h2>
+      <p>写入让它能从云端取图的固件（TRMNL v1.8.19 的 NOTE4C 社区版）。大约 1 分钟，期间不要拔线。</p>
+      <label class="hint"><input type="checkbox" id="skip"> 我已经有备份文件了，跳过备份</label><br>
+      <button id="flash" class="primary" disabled>刷入固件</button>
+      <progress id="flashBar" value="0" max="1" hidden></progress>
+      <p id="flashMsg" class="hint"></p>
+    </li>
+    <li>
+      <h2>连 Wi-Fi，填服务器地址</h2>
+      <p>刷完后设备会重启。如果屏幕没反应，长按电源键开机。然后：</p>
+      <p>① 用手机连上设备发出的 Wi-Fi 热点（名字以 <b>TRMNL</b> 开头），会自动弹出设置页。</p>
+      <p>② 选你家的 Wi-Fi 并输入密码（只支持 2.4G）。</p>
+      <p>③ 在高级设置里把服务器地址（API Server / Custom Server）填成：</p>
+      <p><code id="server">（请从手机网页的专属链接打开本页，这里才会显示地址）</code> <button id="copy" hidden>复制</button></p>
+      <p>④ 保存。屏幕闪十几秒后就会显示你们的计划表。</p>
+    </li>
+  </ol>
+
+  <details>
+    <summary>想恢复原厂固件</summary>
+    <p>先完成上面的"连接设备"，再选之前备份的文件，写回设备。</p>
+    <input type="file" id="restoreFile" accept=".bin">
+    <button id="restore" disabled>恢复原厂固件</button>
+    <progress id="restoreBar" value="0" max="1" hidden></progress>
+    <p id="restoreMsg" class="hint"></p>
+  </details>
+
+  <h2 style="margin-top:20px">详细日志</h2>
+  <div id="log" aria-live="off"></div>
+  <p class="hint">固件来自开源项目 atchoum31/trmnl-firmware-note4c（GPL-3.0），源码见该项目的 v1.8.19-note4c 版本。</p>
+</main>
+<script type="module" src="./flash.js"></script>
+</body>
+</html>

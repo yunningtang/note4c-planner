@@ -1,0 +1,58 @@
+:root {
+  --bg: #fbf6ec; --card: #fff; --ink: #1d1b16; --muted: #7a7466; --line: #e8dfcc;
+  --red: #e5372b; --yellow: #f7cf1d; --radius: 14px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+main { max-width: 520px; margin: 0 auto; padding: 16px 16px 48px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0 16px; }
+h1 { font-size: 26px; margin: 0; letter-spacing: .5px; }
+h2 { font-size: 15px; margin: 0 0 10px; color: var(--muted); font-weight: 600; }
+button, input { font: inherit; color: inherit; }
+button { white-space: nowrap; flex: none; cursor: pointer; border: 1.5px solid var(--ink); background: var(--card); border-radius: 999px; padding: 8px 16px; min-height: 44px; }
+button.primary { background: var(--ink); color: #fff; font-weight: 600; padding: 8px 22px; }
+button:focus-visible, input:focus-visible { outline: 3px solid #2f6fed; outline-offset: 2px; }
+input[type=text] { width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--card); }
+.who { display: flex; align-items: center; gap: 8px; padding: 6px 14px; }
+.dot { width: 14px; height: 14px; flex: none; display: inline-block; border-radius: 3px; background: var(--ink); }
+.dot.a { background: var(--red); }
+.dot.b { background: var(--yellow); box-shadow: inset 0 0 0 2px var(--ink); }
+.entry { display: flex; gap: 8px; }
+.entry input { font-size: 18px; }
+.mic { flex: none; width: 48px; padding: 0; display: grid; place-items: center; }
+.mic.on { background: var(--red); color: #fff; border-color: var(--red); }
+.hint { margin: 6px 2px 10px; font-size: 13px; color: var(--muted); min-height: 20px; }
+.hint b { color: var(--ink); font-weight: 600; }
+.row { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.seg { display: flex; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; background: var(--card); }
+.seg button { flex: auto; border: 0; border-radius: 0; background: none; display: flex; align-items: center; gap: 6px; padding: 8px 12px; }
+.seg button[aria-checked=true] { background: var(--ink); color: #fff; }
+.seg button[aria-checked=true] .dot:not(.a):not(.b) { background: #fff; }
+#list { margin: 22px 0 8px; }
+.group { margin-bottom: 18px; }
+.group h2 { display: flex; justify-content: space-between; }
+.group.late h2 { color: var(--red); }
+.item { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 6px 6px 12px; margin-bottom: 8px; }
+.item .check {  width: 28px; height: 28px; min-height: 0; padding: 0; border-radius: 8px; display: grid; place-items: center; }
+.item.done .check { background: var(--ink); color: #fff; }
+.item .body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.item .time { font-variant-numeric: tabular-nums; font-weight: 700; margin-right: 6px; }
+.item.done .body { text-decoration: line-through; color: var(--muted); }
+.item .del { border: 0; background: none; color: var(--muted); width: 44px; padding: 0; font-size: 20px; }
+.empty { text-align: center; color: var(--muted); padding: 28px 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-top: 16px; }
+.noteRow { display: flex; gap: 8px; }
+.screen { display: block; width: 100%; height: auto; border: 6px solid var(--ink); border-radius: 10px; image-rendering: pixelated; background: #fff; }
+dialog { border: 0; border-radius: 18px; padding: 22px; width: min(92vw, 380px); color: var(--ink); }
+dialog::backdrop { background: rgba(0,0,0,.45); }
+dialog h2 { font-size: 20px; color: var(--ink); }
+.pick { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
+.pick input[type=radio] { width: 22px; height: 22px; accent-color: var(--ink); }
+dialog .primary { width: 100%; margin-top: 12px; }
+.locked { max-width: 420px; margin: 20vh auto; padding: 0 24px; text-align: center; }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; max-width: 90vw; }

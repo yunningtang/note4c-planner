@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf6ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="冰箱贴">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" href="/icon-180.png">
+<title>冰箱贴</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="app" hidden>
+  <header>
+    <h1 id="today"></h1>
+    <button id="who" class="who" aria-label="切换身份和改名字"></button>
+  </header>
+
+  <form id="add" autocomplete="off">
+    <div class="entry">
+      <input id="text" type="text" enterkeyhint="done" placeholder="说一句：明天下午三点开会" aria-label="新的计划">
+      <button type="button" id="mic" class="mic" hidden aria-label="语音输入">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg>
+      </button>
+    </div>
+    <p id="hint" class="hint">点输入法上的麦克风就能直接说话</p>
+    <div class="row">
+      <div id="owner" class="seg" role="radiogroup" aria-label="这是谁的事"></div>
+      <button type="submit" class="primary">添加</button>
+    </div>
+  </form>
+
+  <section id="list" aria-live="polite"></section>
+
+  <section class="card">
+    <h2>冰箱留言</h2>
+    <form id="noteForm" class="noteRow">
+      <input id="note" type="text" maxlength="40" placeholder="写一句话，显示在屏幕最下面" aria-label="留言">
+      <button type="submit">贴上</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>冰箱上现在的样子</h2>
+    <img id="screen" class="screen" width="400" height="300" alt="冰箱屏幕预览">
+    <p id="device" class="hint"></p>
+  </section>
+</main>
+
+<dialog id="whoDlg">
+  <form method="dialog" id="whoForm">
+    <h2>你是哪一位？</h2>
+    <p class="hint">名字最多 4 个字，会显示在冰箱屏幕右上角。</p>
+    <label class="pick"><input type="radio" name="me" value="a"><span class="dot a"></span><input id="nameA" type="text" maxlength="4" aria-label="红色的名字"></label>
+    <label class="pick"><input type="radio" name="me" value="b"><span class="dot b"></span><input id="nameB" type="text" maxlength="4" aria-label="黄色的名字"></label>
+    <button class="primary" value="ok">好了</button>
+  </form>
+</dialog>
+
+<div id="locked" class="locked" hidden>
+  <h1>冰箱贴</h1>
+  <p>请用你们的专属链接打开（链接里带一段密钥）。</p>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
