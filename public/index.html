@@ -49,8 +49,11 @@
   </section>
 
   <section class="card">
-    <h2>冰箱上现在的样子</h2>
+    <h2 id="pagesLbl">冰箱上的页面</h2>
+    <div id="pageTabs" class="seg tabs" role="tablist" aria-labelledby="pagesLbl"></div>
     <img id="screen" class="screen" width="400" height="300" alt="冰箱屏幕预览">
+    <label class="toggle" id="pageOnRow"><input type="checkbox" id="pageOn"><span>在冰箱上显示这一页</span></label>
+    <p class="hint" id="pageHint"></p>
     <p id="device" class="hint"></p>
   </section>
 </main>

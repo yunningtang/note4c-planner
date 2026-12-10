@@ -15,6 +15,7 @@ export default async function handler(req, res) {
       await setSetting('people', people);
     }
     if (b.note) await setSetting('note', { text: clip(b.note.text, 40), by: /^[a-z0-9]{1,8}$/.test(b.note.by || '') ? b.note.by : 'both' });
+    if (Array.isArray(b.pages)) await setSetting('pages', ['plan', 'week', 'month'].filter((id) => id === 'plan' || b.pages.includes(id)));
     if (b.tz) {
       if (!validTz(b.tz)) return res.status(400).json({ error: 'bad timezone' });
       await setSetting('tz', b.tz);

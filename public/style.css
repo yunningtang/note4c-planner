@@ -299,3 +299,11 @@ dialog .sect { margin-top: 24px; }
 .themes .sw { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--glass-line); }
 .themes label:has(input:checked) { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); font-weight: 600; }
 .themes label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* 页面预览的标签和开关 */
+.tabs { margin-bottom: 12px; flex-wrap: nowrap; }
+.tabs button { flex: 1; }
+.tabs .on-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: 0.25; }
+.tabs .on-dot.on { opacity: 1; background: #1f9d55; }
+.toggle { display: flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 12px; cursor: pointer; }
+.toggle input { width: 24px; height: 24px; flex: none; accent-color: var(--accent); }

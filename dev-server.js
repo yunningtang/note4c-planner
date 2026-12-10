@@ -14,9 +14,9 @@ http.createServer(async (req, res) => {
   const query = Object.fromEntries(url.searchParams);
   let m;
   if ((m = p.match(/^\/d\/([^/]+)\/api\/([^/]+)$/))) { query.k = m[1]; p = `/api/${m[2]}`; }
-  else if ((m = p.match(/^\/d\/([^/]+)\/img\/[^/]+$/))) { query.k = m[1]; p = '/api/image'; }
+  else if ((m = p.match(/^\/d\/([^/]+)\/img\/([^/]+)$/))) { query.k = m[1]; query.name = m[2]; p = '/api/image'; }
 
-  else if (/^\/img\/[^/]+$/.test(p)) p = '/api/image';
+  else if ((m = p.match(/^\/img\/([^/]+)$/))) { query.name = m[1]; p = '/api/image'; }
 
   if (p.startsWith('/api/')) {
     const file = path.join(root, 'api', p.slice(5).replace(/[^a-z]/g, '') + '.js');

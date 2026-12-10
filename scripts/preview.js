@@ -20,7 +20,7 @@ const empty = process.argv[3] === 'empty';
 const { png, hash } = renderPng({
   items: empty ? [] : items,
   settings: { people: process.argv[3] === 'many' ? [{ id: 'a', name: '小唐', style: 0 }, { id: 'b', name: '宝宝', style: 1 }, { id: 'c', name: '妈妈', style: 2 }, { id: 'd', name: '爸爸', style: 3 }, { id: 'e', name: 'Amy', style: 4 }, { id: 'f', name: '奶奶', style: 5 }] : process.argv[3] === 'solo' ? [{ id: 'a', name: '小唐', style: 0 }] : [{ id: 'a', name: '小唐', style: 0 }, { id: 'b', name: '宝宝', style: 1 }], note: { text: empty ? '' : '晚上给你带奶茶，等我回家～' } },
-  today, battery: 3.9,
+  today, battery: 3.9, page: process.env.PAGE || 'plan',
 });
 fs.writeFileSync(process.argv[2] || 'preview.png', png);
 console.log(hash, png.length, 'bytes');

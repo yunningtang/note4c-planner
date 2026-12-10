@@ -104,15 +104,43 @@ function renderDevice() {
   const mins = Math.max(0, Math.round((Date.now() - new Date(d.seen)) / 60000));
   const ago = mins < 1 ? '刚刚' : mins < 60 ? `${mins} 分钟前` : `${Math.round(mins / 60)} 小时前`;
   const bat = d.battery ? `，电池 ${d.battery.toFixed(2)}V${d.battery < 3.55 ? '（该充电了）' : ''}` : '';
-  $('device').textContent = `冰箱贴 ${ago}来取过画面${bat}。白天每 30 分钟更新一次，按一下它正面的按键可以马上更新。`;
+  $('device').textContent = `冰箱贴 ${ago}来取过画面${bat}。白天每 30 分钟更新一次，按一下它的按键可以马上更新。`;
 }
 
+// ---- 冰箱上的页面：预览每一页，决定哪些页出现在冰箱上 ----
+const PAGE_LIST = [['plan', '计划'], ['week', '七天'], ['month', '月历']];
+let viewPage = 'plan';
+const pagesOn = () => ['plan', ...(state.settings.pages || []).filter((p) => p !== 'plan')];
+function renderPages() {
+  const on = pagesOn();
+  $('pageTabs').innerHTML = PAGE_LIST.map(([id, name]) =>
+    `<button type="button" role="tab" aria-selected="${id === viewPage}" aria-checked="${id === viewPage}" data-page="${id}"><span class="on-dot${on.includes(id) ? ' on' : ''}" aria-hidden="true"></span>${name}</button>`).join('');
+  $('pageOn').checked = on.includes(viewPage);
+  $('pageOn').disabled = viewPage === 'plan';
+  $('pageOnRow').querySelector('span').textContent = viewPage === 'plan' ? '"计划"页一直显示' : '在冰箱上显示这一页';
+  $('pageHint').textContent = on.length > 1
+    ? `冰箱上有 ${on.length} 页（带绿点的）。按侧面下键翻到下一页，按正面圆键翻回上一页，每次翻页屏幕会闪十几秒。`
+    : '现在冰箱上只有"计划"一页。切到别的页面打开开关，就能用按键翻页。';
+}
+$('pageTabs').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-page]');
+  if (!b) return;
+  viewPage = b.dataset.page; renderPages(); refreshScreen();
+});
+$('pageOn').addEventListener('change', async () => {
+  const set = new Set(pagesOn());
+  if ($('pageOn').checked) set.add(viewPage); else set.delete(viewPage);
+  const pages = PAGE_LIST.map(([id]) => id).filter((id) => set.has(id));
+  try { await api('/api/settings', 'PUT', { pages }); state.settings.pages = pages; } catch (err) { toast(err.message); }
+  renderPages();
+});
+
 function refreshScreen() {
-  $('screen').src = `/api/image${Q}${Q ? '&' : '?'}t=${Date.now()}`;
+  $('screen').src = `/api/image${Q}${Q ? '&' : '?'}page=${viewPage}&t=${Date.now()}`;
 }
 
 function renderAll() {
-  renderHeader(); renderOwner(); renderList(); renderDevice();
+  renderHeader(); renderOwner(); renderList(); renderDevice(); renderPages();
   if (document.activeElement !== $('note')) $('note').value = state.settings.note.text || '';
 }
 
