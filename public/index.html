@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f6efe4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1118" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="冰箱贴">
@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="icon" href="/icon-180.png">
 <title>冰箱贴</title>
+<script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -64,6 +65,9 @@
     <p class="hint">决定屏幕上的"今天"是哪天，以及夜里几点不刷新。换地方住了就来这里改。</p>
     <select id="tz"></select>
     <button type="button" id="tzHere">用这台手机现在的时区</button>
+    <h2 class="sect" id="themeLbl">配色</h2>
+    <p class="hint">只改这台手机上的样子，点一下马上能看到。</p>
+    <div class="themes" id="themes" role="radiogroup" aria-labelledby="themeLbl"></div>
     <button class="primary" value="ok">好了</button>
   </form>
 </dialog>

@@ -6,8 +6,8 @@
   color-scheme: light dark;
 
   /* 文字 */
-  --ink: #1c1a17;
-  --muted: #5a544b;
+  --ink: #171a21;
+  --muted: #4d5361;
   --on-accent: #ffffff;
 
   /* 玻璃面 */
@@ -15,14 +15,14 @@
   --glass-strong: rgba(255, 255, 255, 0.82);
   --glass-rim: rgba(255, 255, 255, 0.75);
   --glass-line: rgba(28, 26, 23, 0.10);
-  --glass-shadow: 0 8px 20px rgba(60, 40, 20, 0.08), 0 20px 48px rgba(60, 40, 20, 0.10);
+  --glass-shadow: 0 8px 20px rgba(30, 40, 70, 0.07), 0 20px 48px rgba(30, 40, 70, 0.09);
   --lens: #ffffff;
   --lens-shadow: 0 1px 2px rgba(0, 0, 0, 0.10), 0 4px 12px rgba(0, 0, 0, 0.10);
   --field: rgba(255, 255, 255, 0.72);
   --scrim: rgba(30, 22, 14, 0.45);
 
   /* 主色与状态 */
-  --accent: #1c1a17;
+  --accent: #0b63e6;
   --danger: #c62a1f;
   --focus: #1f5fe0;
 
@@ -33,11 +33,11 @@
   --eink-white: #ffffff;
 
   /* 背景光斑 */
-  --bg: #f6efe4;
-  --blob-1: #ffd27a;
-  --blob-2: #ff9d8a;
-  --blob-3: #a9c9ff;
-  --blob-4: #ffe9b8;
+  --bg: #eef2f8;
+  --blob-1: #b9d7ff;
+  --blob-2: #d9c8ff;
+  --blob-3: #bfeee6;
+  --blob-4: #ffd9ea;
 
   /* 尺寸与动效 */
   --r-sm: 12px;
@@ -60,29 +60,41 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --ink: #f6f2ea;
-    --muted: #cbc4b7;
-    --on-accent: #1c1a17;
-    --glass: rgba(44, 40, 36, 0.58);
-    --glass-strong: rgba(52, 47, 42, 0.82);
+    --ink: #f3f5f9;
+    --muted: #c3c8d4;
+    --on-accent: #0e1118;
+    --glass: rgba(36, 40, 50, 0.58);
+    --glass-strong: rgba(42, 46, 58, 0.84);
     --glass-rim: rgba(255, 255, 255, 0.22);
     --glass-line: rgba(255, 255, 255, 0.14);
     --glass-shadow: 0 8px 20px rgba(0, 0, 0, 0.30), 0 20px 48px rgba(0, 0, 0, 0.35);
     --lens: #f6f2ea;
     --lens-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.35);
-    --field: rgba(20, 18, 16, 0.55);
+    --field: rgba(12, 14, 20, 0.55);
     --scrim: rgba(0, 0, 0, 0.6);
-    --accent: #f6f2ea;
+    --accent: #8ab8ff;
     --danger: #ff8478;
     --focus: #8ab4ff;
-    --bg: #14110f;
-    --blob-1: #6b4a12;
-    --blob-2: #7a2a22;
-    --blob-3: #1f3a6e;
-    --blob-4: #4a3a1a;
+    --bg: #0e1118;
+    --blob-1: #1c3f7a;
+    --blob-2: #3d2a73;
+    --blob-3: #124a45;
+    --blob-4: #5a2445;
     --code-bg: rgba(255, 255, 255, 0.12);
     --warn-bg: rgba(247, 207, 29, 0.18);
   }
+}
+
+/* ---------- 可选配色（在设置里切换，存在这台手机上）---------- */
+[data-theme=plain] { --bg: #f4f4f6; --blob-1: #e6e8ee; --blob-2: #ececf1; --blob-3: #e3e7ee; --blob-4: #f0f0f3; --accent: #171a21; }
+[data-theme=rose] { --bg: #f9eef3; --blob-1: #ffc9de; --blob-2: #e3ccff; --blob-3: #ffd9c9; --blob-4: #f6d3f0; --accent: #b82b7c; }
+[data-theme=mint] { --bg: #ecf6f2; --blob-1: #b8ecd9; --blob-2: #bfe3f7; --blob-3: #dff2b9; --blob-4: #c9f0ea; --accent: #0b7560; }
+[data-theme=warm] { --bg: #f6efe4; --blob-1: #ffd27a; --blob-2: #ff9d8a; --blob-3: #a9c9ff; --blob-4: #ffe9b8; --accent: #1c1a17; }
+@media (prefers-color-scheme: dark) {
+  [data-theme=plain] { --bg: #101114; --blob-1: #1b1d23; --blob-2: #17181d; --blob-3: #1e2026; --blob-4: #15161a; --accent: #f3f5f9; }
+  [data-theme=rose] { --bg: #150e13; --blob-1: #6a2147; --blob-2: #41296e; --blob-3: #6a3320; --blob-4: #4d1f4a; --accent: #ff9ccb; }
+  [data-theme=mint] { --bg: #0c1412; --blob-1: #0f4a3b; --blob-2: #143f5c; --blob-3: #33491a; --blob-4: #0f4744; --accent: #7fe3c6; }
+  [data-theme=warm] { --bg: #14110f; --blob-1: #6b4a12; --blob-2: #7a2a22; --blob-3: #1f3a6e; --blob-4: #4a3a1a; --accent: #f6f2ea; }
 }
 
 * { box-sizing: border-box; }
@@ -207,7 +219,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
   padding: 8px 12px;
   transition: background-color var(--t-move) var(--ease), box-shadow var(--t-move) var(--ease), color var(--t-move) var(--ease), transform var(--t-press) var(--ease);
 }
-.seg button[aria-checked=true] { background: var(--lens); color: #1c1a17; box-shadow: var(--lens-shadow); font-weight: 600; }
+.seg button[aria-checked=true] { background: var(--lens); color: #171a21; box-shadow: var(--lens-shadow); font-weight: 600; }
 
 /* 成员标记：和冰箱屏幕上的小色块一致 */
 .chip { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; font-size: 13px; font-weight: 700; line-height: 1; border: 1.5px solid var(--eink-black); }
@@ -279,3 +291,11 @@ dialog .sect { margin-top: 24px; }
 
 /* 文字链接也要有 44px 高的点击区域 */
 #device a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* 配色选择 */
+.themes { display: flex; flex-wrap: wrap; gap: 8px; }
+.themes label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 12px 4px 4px; border-radius: 999px; border: 1px solid var(--glass-line); background: var(--field); cursor: pointer; }
+.themes input { position: absolute; opacity: 0; pointer-events: none; }
+.themes .sw { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--glass-line); }
+.themes label:has(input:checked) { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); font-weight: 600; }
+.themes label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
