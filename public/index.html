@@ -58,6 +58,10 @@
     <p class="hint">名字最多 4 个字，会显示在冰箱屏幕右上角。</p>
     <label class="pick"><input type="radio" name="me" value="a"><span class="dot a"></span><input id="nameA" type="text" maxlength="4" aria-label="红色的名字"></label>
     <label class="pick"><input type="radio" name="me" value="b"><span class="dot b"></span><input id="nameB" type="text" maxlength="4" aria-label="黄色的名字"></label>
+    <h2 style="margin-top:18px">冰箱在哪个时区？</h2>
+    <p class="hint">决定屏幕上的"今天"是哪天，以及夜里几点不刷新。换地方住了就来这里改。</p>
+    <select id="tz" aria-label="时区"></select>
+    <button type="button" id="tzHere">用这台手机现在的时区</button>
     <button class="primary" value="ok">好了</button>
   </form>
 </dialog>

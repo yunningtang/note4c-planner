@@ -44,3 +44,15 @@ test('一起', () => {
   assert.equal(parseEntry('明天我们一起逛超市', today).owner, 'both');
   assert.equal(parseEntry('明天开会', today).owner, null);
 });
+
+import { nowParts, refreshSeconds, validTz } from '../lib/time.js';
+test('时区', () => {
+  const t = new Date('2026-12-11T02:30:00Z');
+  assert.deepEqual(nowParts(t, 'Asia/Shanghai'), { y: 2026, m: 12, d: 11, h: 10, min: 30 });
+  assert.deepEqual(nowParts(t, 'America/Los_Angeles'), { y: 2026, m: 12, d: 10, h: 18, min: 30 });
+  assert.equal(refreshSeconds(t, 'Asia/Shanghai'), 1800);
+  // 纽约此时 21:30 → 白天节奏；东京 11:30 → 白天；伦敦 02:30 → 睡到 7 点
+  assert.equal(refreshSeconds(t, 'Europe/London'), 4.5 * 3600);
+  assert.equal(validTz('Mars/Olympus'), false);
+  assert.equal(nowParts(t, 'Mars/Olympus').h, 10);
+});

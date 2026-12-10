@@ -23,7 +23,7 @@ export default async function handler(req, res) {
       status: 0,
       image_url: `${origin(req)}/d/${k}/img/${hash}.png`,
       filename: hash,
-      refresh_rate: refreshSeconds(),
+      refresh_rate: refreshSeconds(new Date(), state.settings.tz),
       update_firmware: false,
       firmware_url: '',
       reset_firmware: false,

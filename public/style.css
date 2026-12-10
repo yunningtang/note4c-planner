@@ -17,6 +17,7 @@ button, input { font: inherit; color: inherit; }
 button { white-space: nowrap; flex: none; cursor: pointer; border: 1.5px solid var(--ink); background: var(--card); border-radius: 999px; padding: 8px 16px; min-height: 44px; }
 button.primary { background: var(--ink); color: #fff; font-weight: 600; padding: 8px 22px; }
 button:focus-visible, input:focus-visible { outline: 3px solid #2f6fed; outline-offset: 2px; }
+select { width: 100%; min-height: 48px; padding: 8px 12px; margin-bottom: 8px; border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--card); font: inherit; color: inherit; }
 input[type=text] { width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--card); }
 .who { display: flex; align-items: center; gap: 8px; padding: 6px 14px; }
 .dot { width: 14px; height: 14px; flex: none; display: inline-block; border-radius: 3px; background: var(--ink); }

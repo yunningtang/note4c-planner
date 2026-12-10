@@ -177,8 +177,22 @@ $('noteForm').addEventListener('submit', async (e) => {
   } catch (err) { toast(err.message); }
 });
 
-// ---- 我是谁 / 改名字 ----
+// ---- 我是谁 / 改名字 / 时区 ----
+const ZONES = [
+  ['Asia/Shanghai', '北京 / 上海'], ['Asia/Hong_Kong', '香港'], ['Asia/Taipei', '台北'], ['Asia/Tokyo', '东京'],
+  ['Asia/Seoul', '首尔'], ['Asia/Singapore', '新加坡'], ['Australia/Sydney', '悉尼'], ['Pacific/Auckland', '奥克兰'],
+  ['Europe/London', '伦敦'], ['Europe/Paris', '巴黎 / 柏林'], ['America/New_York', '纽约 / 多伦多（美东）'],
+  ['America/Chicago', '芝加哥（美中）'], ['America/Denver', '丹佛（山地）'], ['America/Los_Angeles', '洛杉矶 / 温哥华（美西）'],
+];
+function fillZones(current) {
+  const list = ZONES.some(([z]) => z === current) ? ZONES : [[current, current], ...ZONES];
+  $('tz').innerHTML = list.map(([z, n]) => `<option value="${esc(z)}"${z === current ? ' selected' : ''}>${esc(n)}</option>`).join('');
+}
+$('tzHere').addEventListener('click', () => {
+  fillZones(Intl.DateTimeFormat().resolvedOptions().timeZone);
+});
 function openWho() {
+  fillZones(state.settings.tz);
   $('nameA').value = state.settings.names.a;
   $('nameB').value = state.settings.names.b;
   for (const r of document.querySelectorAll('input[name=me]')) r.checked = r.value === (me || 'a');
@@ -193,6 +207,11 @@ $('whoForm').addEventListener('submit', async () => {
   if (names.a !== state.settings.names.a || names.b !== state.settings.names.b) {
     state.settings.names = names;
     try { await api('/api/settings', 'PUT', { names }); } catch (err) { toast(err.message); }
+  }
+  const tz = $('tz').value;
+  if (tz && tz !== state.settings.tz) {
+    try { await api('/api/settings', 'PUT', { tz }); toast('时区改好了'); } catch (err) { toast(err.message); }
+    return load({ quiet: true }); // "今天"可能变了，重新取一遍
   }
   renderAll(); refreshScreen();
 });
