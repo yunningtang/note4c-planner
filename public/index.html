@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#fbf6ec">
+<meta name="theme-color" content="#f6efe4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="冰箱贴">
@@ -21,14 +22,15 @@
     <button id="who" class="who" aria-label="切换身份和改名字"></button>
   </header>
 
-  <form id="add" autocomplete="off">
+  <form id="add" class="glass" autocomplete="off">
+    <label class="lbl" for="text">新的计划</label>
     <div class="entry">
-      <input id="text" type="text" enterkeyhint="done" placeholder="说一句：明天下午三点开会" aria-label="新的计划">
+      <input id="text" type="text" enterkeyhint="done" placeholder="明天下午三点开会">
       <button type="button" id="mic" class="mic" hidden aria-label="语音输入">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
       </button>
     </div>
-    <p id="hint" class="hint">点输入法上的麦克风就能直接说话</p>
+    <p id="hint" class="hint">可以直接说话：点输入法上的麦克风</p>
     <div class="row">
       <div id="owner" class="seg" role="radiogroup" aria-label="这是谁的事"></div>
       <button type="submit" class="primary">添加</button>
@@ -38,9 +40,9 @@
   <section id="list" aria-live="polite"></section>
 
   <section class="card">
-    <h2>冰箱留言</h2>
+    <label class="lbl" for="note">冰箱留言</label>
     <form id="noteForm" class="noteRow">
-      <input id="note" type="text" maxlength="40" placeholder="写一句话，显示在屏幕最下面" aria-label="留言">
+      <input id="note" type="text" maxlength="40" placeholder="写一句话，显示在屏幕最下面">
       <button type="submit">贴上</button>
     </form>
   </section>
@@ -57,10 +59,10 @@
     <h2>谁在用？你是哪一位？</h2>
     <p class="hint">在你自己那一行前面点一下。名字最多 4 个字，第一个字会出现在冰箱屏幕的标记里。只留一个人时，屏幕上不显示标记。</p>
     <div id="people"></div>
-    <button type="button" id="addPerson">＋ 添加一个人</button>
-    <h2 style="margin-top:18px">冰箱在哪个时区？</h2>
+    <button type="button" id="addPerson"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>添加一个人</button>
+    <h2 class="sect"><label for="tz">冰箱在哪个时区？</label></h2>
     <p class="hint">决定屏幕上的"今天"是哪天，以及夜里几点不刷新。换地方住了就来这里改。</p>
-    <select id="tz" aria-label="时区"></select>
+    <select id="tz"></select>
     <button type="button" id="tzHere">用这台手机现在的时区</button>
     <button class="primary" value="ok">好了</button>
   </form>

@@ -63,10 +63,10 @@ function renderHeader() {
 
 function itemHtml(i) {
   return `<div class="item${i.done ? ' done' : ''}" data-id="${esc(i.id)}">
-    <button class="check" aria-label="${i.done ? '恢复' : '完成'}：${esc(i.title)}">${i.done ? '✓' : ''}</button>
+    <button class="check" aria-pressed="${i.done}" aria-label="完成：${esc(i.title)}"><span class="box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
     ${people().length < 2 ? '' : chip(i.owner)}
     <div class="body">${i.time ? `<span class="time">${esc(i.time)}</span>` : ''}${esc(i.title)}</div>
-    <button class="del" aria-label="删除：${esc(i.title)}">×</button>
+    <button class="del" aria-label="删除：${esc(i.title)}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>`;
 }
 
@@ -131,7 +131,7 @@ async function load({ quiet = false } = {}) {
 // ---- 输入时实时显示识别结果 ----
 function updateHint() {
   const v = $('text').value.trim();
-  if (!v) { $('hint').textContent = '点输入法上的麦克风就能直接说话'; return; }
+  if (!v) { $('hint').textContent = '可以直接说话：点输入法上的麦克风'; return; }
   const p = parseEntry(v, state.today);
   if (p.owner === 'both' && !ownerTouched) { owner = 'both'; renderOwner(); }
   const when = p.date ? dayLabel(p.date, state.today) + (p.time ? ' ' + p.time : '') : (p.time ? '今天 ' + p.time : '没定日子');
@@ -152,12 +152,15 @@ $('add').addEventListener('submit', async (e) => {
   const p = parseEntry(v, state.today);
   const t = state.today;
   const todayStr = `${t.y}-${String(t.m).padStart(2, '0')}-${String(t.d).padStart(2, '0')}`;
+  const btn = e.submitter || $('add').querySelector('button[type=submit]');
+  btn.disabled = true; btn.textContent = '添加中…';
   try {
     const item = await api('/api/items', 'POST', { title: p.title, date: p.date || (p.time ? todayStr : null), time: p.time, owner });
     state.items.push(item);
     $('text').value = ''; ownerTouched = false; owner = person(me) && people().length > 1 ? me : 'both';
     updateHint(); renderOwner(); renderList(); refreshScreen();
   } catch (err) { toast(err.message); }
+  finally { btn.disabled = false; btn.textContent = '添加'; }
 });
 
 $('list').addEventListener('click', async (e) => {
@@ -285,7 +288,7 @@ if (SR) {
 {
   const manifest = {
     name: '冰箱贴', short_name: '冰箱贴', display: 'standalone',
-    background_color: '#fbf6ec', theme_color: '#fbf6ec',
+    background_color: '#f6efe4', theme_color: '#f6efe4',
     start_url: `${location.origin}/${Q}`, scope: `${location.origin}/`,
     icons: [{ src: `${location.origin}/icon-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }],
   };
