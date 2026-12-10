@@ -29,10 +29,10 @@
 | --- | --- |
 | `BOARD_KEY` | 专属链接里的密钥，一长串随机字符 |
 | `SUPABASE_URL` | Supabase 项目地址 |
-| `SUPABASE_SERVICE_ROLE_KEY` | Supabase 的服务端密钥（只放在服务器上） |
+| `SUPABASE_KEY` | Supabase 的 publishable key。数据库策略还会核对 `BOARD_KEY`，单有它读不到数据 |
 | `TZ_NAME` | 时区，默认 `Asia/Shanghai` |
 
-数据表见 `supabase/schema.sql`。
+数据表和访问策略见 `supabase/schema.sql`（把其中的占位符换成 `BOARD_KEY` 的 SHA-256）。
 
 ## 本地运行
 
