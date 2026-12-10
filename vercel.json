@@ -5,7 +5,8 @@
   },
   "rewrites": [
     { "source": "/d/:k/api/:fn", "destination": "/api/:fn?k=:k" },
-    { "source": "/d/:k/img/:name", "destination": "/api/image?k=:k" }
+    { "source": "/d/:k/img/:name", "destination": "/api/image?k=:k" },
+    { "source": "/img/:name", "destination": "/api/image" }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }, { "key": "Referrer-Policy", "value": "no-referrer" }] }

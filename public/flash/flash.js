@@ -11,8 +11,8 @@ let loader = null;
 let backedUp = false;
 
 const key = new URLSearchParams(location.search).get('k');
-if (key) {
-  $('server').textContent = `${location.origin}/d/${key}`;
+{
+  $('server').textContent = key ? `${location.origin}/d/${key}` : location.origin;
   $('copy').hidden = false;
   $('copy').onclick = async () => { await navigator.clipboard.writeText($('server').textContent); $('copy').textContent = '已复制'; };
 }

@@ -1,13 +1,15 @@
 import { parseEntry, dayLabel } from '/parse.js';
+import { MAX_PEOPLE, initial } from '/people.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// ---- 专属链接里的密钥 ----
+// ---- 密钥是可选的：服务器没要求时直接打开网址就能用 ----
 const urlKey = new URLSearchParams(location.search).get('k');
 if (urlKey) localStorage.setItem('key', urlKey);
-const KEY = urlKey || localStorage.getItem('key');
-if (KEY && !urlKey) history.replaceState(null, '', `/?k=${encodeURIComponent(KEY)}`);
+const KEY = urlKey || localStorage.getItem('key') || '';
+const Q = KEY ? `?k=${encodeURIComponent(KEY)}` : '';
+if (KEY && !urlKey) history.replaceState(null, '', `/${Q}`);
 
 let state = null;
 let me = localStorage.getItem('me');
@@ -17,10 +19,10 @@ let ownerTouched = false;
 async function api(path, method = 'GET', body) {
   const res = await fetch(path, {
     method,
-    headers: { 'x-key': KEY, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    headers: { ...(KEY ? { 'x-key': KEY } : {}), ...(body ? { 'Content-Type': 'application/json' } : {}) },
     body: body ? JSON.stringify(body) : undefined,
   });
-  if (!res.ok) throw new Error(res.status === 401 ? '链接里的密钥不对' : `出错了（${res.status}）`);
+  if (!res.ok) throw new Error(res.status === 401 ? '这里需要用带密钥的专属链接打开' : `出错了（${res.status}）`);
   return res.json();
 }
 
@@ -32,26 +34,37 @@ function toast(msg) {
   toastTimer = setTimeout(() => { t.hidden = true; }, 2600);
 }
 
-const nameOf = (who) => (who === 'both' ? '一起' : state.settings.names[who]);
-const other = () => (me === 'a' ? 'b' : 'a');
+const people = () => state.settings.people;
+const person = (id) => people().find((p) => p.id === id) || null;
+const sharedName = () => (people().length > 2 ? '大家' : '一起');
+const nameOf = (id) => (person(id) ? person(id).name : sharedName());
+// 带名字首字的小色块，和冰箱屏幕上的标记一致；没有归属的画一个小点
+const chip = (id) => {
+  const p = person(id);
+  return p ? `<span class="chip s${p.style}">${esc(initial(p.name))}</span>` : '<span class="chip all"></span>';
+};
 
 function renderOwner() {
-  const order = me ? [me, other(), 'both'] : ['a', 'b', 'both'];
+  const solo = people().length < 2;
+  $('owner').hidden = solo;
+  if (solo) { owner = 'both'; return; }
+  if (owner !== 'both' && !person(owner)) owner = person(me) ? me : 'both';
+  const order = [...people().filter((p) => p.id === me), ...people().filter((p) => p.id !== me)].map((p) => p.id).concat('both');
   $('owner').innerHTML = order.map((w) =>
-    `<button type="button" role="radio" aria-checked="${w === owner}" data-owner="${w}"><span class="dot ${w === 'both' ? '' : w}"></span>${esc(nameOf(w))}</button>`).join('');
+    `<button type="button" role="radio" aria-checked="${w === owner}" data-owner="${w}">${chip(w)}${esc(nameOf(w))}</button>`).join('');
 }
 
 function renderHeader() {
   const t = state.today;
   const wd = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][new Date(Date.UTC(t.y, t.m - 1, t.d)).getUTCDay()];
   $('today').textContent = `${t.m}月${t.d}日 ${wd}`;
-  $('who').innerHTML = me ? `<span class="dot ${me}"></span>${esc(nameOf(me))}` : '我是谁';
+  $('who').innerHTML = person(me) ? `${chip(me)}${esc(nameOf(me))}` : '设置';
 }
 
 function itemHtml(i) {
   return `<div class="item${i.done ? ' done' : ''}" data-id="${esc(i.id)}">
     <button class="check" aria-label="${i.done ? '恢复' : '完成'}：${esc(i.title)}">${i.done ? '✓' : ''}</button>
-    <span class="dot ${i.owner === 'both' ? '' : i.owner}" title="${esc(nameOf(i.owner))}"></span>
+    ${people().length < 2 ? '' : chip(i.owner)}
     <div class="body">${i.time ? `<span class="time">${esc(i.time)}</span>` : ''}${esc(i.title)}</div>
     <button class="del" aria-label="删除：${esc(i.title)}">×</button>
   </div>`;
@@ -85,7 +98,7 @@ function renderList() {
 function renderDevice() {
   const d = state.settings.device;
   if (!d || !d.seen) {
-    $('device').innerHTML = `冰箱贴还没连上来。<a href="/flash/?k=${encodeURIComponent(KEY)}">在电脑上打开刷固件页面</a>`;
+    $('device').innerHTML = `冰箱贴还没连上来。<a href="/flash/${Q}">在电脑上打开刷固件页面</a>`;
     return;
   }
   const mins = Math.max(0, Math.round((Date.now() - new Date(d.seen)) / 60000));
@@ -95,7 +108,7 @@ function renderDevice() {
 }
 
 function refreshScreen() {
-  $('screen').src = `/api/image?k=${encodeURIComponent(KEY)}&t=${Date.now()}`;
+  $('screen').src = `/api/image${Q}${Q ? '&' : '?'}t=${Date.now()}`;
 }
 
 function renderAll() {
@@ -108,10 +121,10 @@ async function load({ quiet = false } = {}) {
     state = await api('/api/state');
     $('app').hidden = false;
     renderAll(); refreshScreen();
-    if (!me) openWho();
+    if (!person(me)) { me = null; openWho(); }
   } catch (e) {
     if (!quiet) toast(e.message);
-    if (!state) { $('locked').hidden = false; $('locked').querySelector('p').textContent = e.message + '，请检查链接后重试。'; }
+    if (!state) { $('locked').hidden = false; $('locked').querySelector('p').textContent = e.message + '。'; }
   }
 }
 
@@ -142,7 +155,7 @@ $('add').addEventListener('submit', async (e) => {
   try {
     const item = await api('/api/items', 'POST', { title: p.title, date: p.date || (p.time ? todayStr : null), time: p.time, owner });
     state.items.push(item);
-    $('text').value = ''; ownerTouched = false; owner = me || 'both';
+    $('text').value = ''; ownerTouched = false; owner = person(me) && people().length > 1 ? me : 'both';
     updateHint(); renderOwner(); renderList(); refreshScreen();
   } catch (err) { toast(err.message); }
 });
@@ -191,28 +204,60 @@ function fillZones(current) {
 $('tzHere').addEventListener('click', () => {
   fillZones(Intl.DateTimeFormat().resolvedOptions().timeZone);
 });
+let draft = []; // 对话框里正在编辑的成员列表
+function renderPeopleForm(focusLast = false) {
+  const chosen = (document.querySelector('input[name=me]:checked') || {}).value || me || draft[0].id;
+  $('people').innerHTML = draft.map((p, n) => `<div class="pick" data-n="${n}">
+      <input type="radio" name="me" value="${esc(p.id)}"${p.id === chosen ? ' checked' : ''} aria-label="我是这一位">
+      <span class="chip s${p.style}">${esc(initial(p.name || '?'))}</span>
+      <input type="text" class="pname" maxlength="4" value="${esc(p.name)}" placeholder="名字" aria-label="第 ${n + 1} 位的名字">
+      <button type="button" class="rm" aria-label="删掉 ${esc(p.name || '这一位')}"${draft.length < 2 ? ' disabled' : ''}>删除</button>
+    </div>`).join('');
+  if (!document.querySelector('input[name=me]:checked')) document.querySelector('input[name=me]').checked = true;
+  $('addPerson').hidden = draft.length >= MAX_PEOPLE;
+  if (focusLast) $('people').querySelector('.pick:last-child .pname').focus();
+}
+$('people').addEventListener('input', (e) => {
+  const row = e.target.closest('.pick');
+  if (!row || !e.target.classList.contains('pname')) return;
+  draft[+row.dataset.n].name = e.target.value;
+  row.querySelector('.chip').textContent = initial(e.target.value || '?');
+});
+$('people').addEventListener('click', (e) => {
+  const row = e.target.closest('.pick');
+  if (!row || !e.target.closest('.rm') || draft.length < 2) return;
+  draft.splice(+row.dataset.n, 1);
+  renderPeopleForm();
+});
+$('addPerson').addEventListener('click', () => {
+  const used = new Set(draft.map((p) => p.style));
+  const style = [0, 1, 2, 3, 4, 5].find((n) => !used.has(n)) ?? 0;
+  draft.push({ id: 'p' + Math.random().toString(36).slice(2, 8), name: '', style });
+  renderPeopleForm(true);
+});
+
 function openWho() {
   fillZones(state.settings.tz);
-  $('nameA').value = state.settings.names.a;
-  $('nameB').value = state.settings.names.b;
-  for (const r of document.querySelectorAll('input[name=me]')) r.checked = r.value === (me || 'a');
+  draft = people().map((p) => ({ ...p }));
+  renderPeopleForm();
   $('whoDlg').showModal();
 }
 $('who').addEventListener('click', openWho);
-$('whoForm').addEventListener('submit', async () => {
+$('whoForm').addEventListener('submit', async (e) => {
+  if (draft.some((p) => !p.name.trim())) { e.preventDefault(); toast('每个人都要有名字，或者把空的那位删掉'); return; }
   me = document.querySelector('input[name=me]:checked').value;
   localStorage.setItem('me', me);
-  owner = me;
-  const names = { a: $('nameA').value.trim() || '我', b: $('nameB').value.trim() || 'TA' };
-  if (names.a !== state.settings.names.a || names.b !== state.settings.names.b) {
-    state.settings.names = names;
-    try { await api('/api/settings', 'PUT', { names }); } catch (err) { toast(err.message); }
+  owner = draft.length > 1 ? me : 'both';
+  let changed = false;
+  const next = draft.map((p) => ({ ...p, name: p.name.trim() }));
+  if (JSON.stringify(next) !== JSON.stringify(people())) {
+    try { await api('/api/settings', 'PUT', { people: next }); state.settings.people = next; changed = true; } catch (err) { toast(err.message); }
   }
   const tz = $('tz').value;
   if (tz && tz !== state.settings.tz) {
-    try { await api('/api/settings', 'PUT', { tz }); toast('时区改好了'); } catch (err) { toast(err.message); }
-    return load({ quiet: true }); // "今天"可能变了，重新取一遍
+    try { await api('/api/settings', 'PUT', { tz }); changed = true; } catch (err) { toast(err.message); }
   }
+  if (changed) { toast('改好了'); return load({ quiet: true }); }
   renderAll(); refreshScreen();
 });
 
@@ -237,11 +282,11 @@ if (SR) {
 }
 
 // ---- 添加到主屏幕后仍然带着密钥打开 ----
-if (KEY) {
+{
   const manifest = {
     name: '冰箱贴', short_name: '冰箱贴', display: 'standalone',
     background_color: '#fbf6ec', theme_color: '#fbf6ec',
-    start_url: `${location.origin}/?k=${encodeURIComponent(KEY)}`, scope: `${location.origin}/`,
+    start_url: `${location.origin}/${Q}`, scope: `${location.origin}/`,
     icons: [{ src: `${location.origin}/icon-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }],
   };
   const link = document.createElement('link');
@@ -250,8 +295,7 @@ if (KEY) {
   document.head.appendChild(link);
 }
 
-if (!KEY) $('locked').hidden = false;
-else {
+{
   load();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) load({ quiet: true }); });
   setInterval(() => { if (!document.hidden && document.activeElement === document.body) load({ quiet: true }); }, 30000);

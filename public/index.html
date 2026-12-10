@@ -54,10 +54,10 @@
 
 <dialog id="whoDlg">
   <form method="dialog" id="whoForm">
-    <h2>你是哪一位？</h2>
-    <p class="hint">名字最多 4 个字，会显示在冰箱屏幕右上角。</p>
-    <label class="pick"><input type="radio" name="me" value="a"><span class="dot a"></span><input id="nameA" type="text" maxlength="4" aria-label="红色的名字"></label>
-    <label class="pick"><input type="radio" name="me" value="b"><span class="dot b"></span><input id="nameB" type="text" maxlength="4" aria-label="黄色的名字"></label>
+    <h2>谁在用？你是哪一位？</h2>
+    <p class="hint">在你自己那一行前面点一下。名字最多 4 个字，第一个字会出现在冰箱屏幕的标记里。只留一个人时，屏幕上不显示标记。</p>
+    <div id="people"></div>
+    <button type="button" id="addPerson">＋ 添加一个人</button>
     <h2 style="margin-top:18px">冰箱在哪个时区？</h2>
     <p class="hint">决定屏幕上的"今天"是哪天，以及夜里几点不刷新。换地方住了就来这里改。</p>
     <select id="tz" aria-label="时区"></select>
@@ -68,7 +68,7 @@
 
 <div id="locked" class="locked" hidden>
   <h1>冰箱贴</h1>
-  <p>请用你们的专属链接打开（链接里带一段密钥）。</p>
+  <p>正在打开…</p>
 </div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script type="module" src="/app.js"></script>
