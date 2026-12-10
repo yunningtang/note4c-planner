@@ -241,20 +241,20 @@ $('addPerson').addEventListener('click', () => {
 
 // 配色只存在这台手机上
 const THEMES = [
-  ['sky', '晴空', 'linear-gradient(135deg, #b9d7ff, #d9c8ff 55%, #bfeee6)'],
   ['plain', '素白', 'linear-gradient(135deg, #ffffff, #dfe2ea)'],
+  ['sky', '晴空', 'linear-gradient(135deg, #b9d7ff, #d9c8ff 55%, #bfeee6)'],
   ['rose', '蔷薇', 'linear-gradient(135deg, #ffc9de, #e3ccff 60%, #ffd9c9)'],
   ['mint', '薄荷', 'linear-gradient(135deg, #b8ecd9, #bfe3f7 60%, #dff2b9)'],
   ['warm', '暖阳', 'linear-gradient(135deg, #ffd27a, #ff9d8a 60%, #a9c9ff)'],
 ];
 function renderThemes() {
-  const cur = localStorage.getItem('theme') || 'sky';
+  const cur = localStorage.getItem('theme') || 'plain';
   $('themes').innerHTML = THEMES.map(([id, name, sw]) =>
     `<label><input type="radio" name="theme" value="${id}"${id === cur ? ' checked' : ''}><span class="sw" style="background:${sw}"></span>${name}</label>`).join('');
 }
 $('themes').addEventListener('change', (e) => {
   const id = e.target.value;
-  if (id === 'sky') { localStorage.removeItem('theme'); delete document.documentElement.dataset.theme; }
+  if (id === 'plain') { localStorage.removeItem('theme'); delete document.documentElement.dataset.theme; }
   else { localStorage.setItem('theme', id); document.documentElement.dataset.theme = id; }
 });
 function openWho() {
@@ -307,7 +307,7 @@ if (SR) {
 {
   const manifest = {
     name: '冰箱贴', short_name: '冰箱贴', display: 'standalone',
-    background_color: '#eef2f8', theme_color: '#eef2f8',
+    background_color: '#f4f4f6', theme_color: '#f4f4f6',
     start_url: `${location.origin}/${Q}`, scope: `${location.origin}/`,
     icons: [{ src: `${location.origin}/icon-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }],
   };

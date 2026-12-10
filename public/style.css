@@ -22,7 +22,7 @@
   --scrim: rgba(30, 22, 14, 0.45);
 
   /* 主色与状态 */
-  --accent: #0b63e6;
+  --accent: #171a21;
   --danger: #c62a1f;
   --focus: #1f5fe0;
 
@@ -33,11 +33,11 @@
   --eink-white: #ffffff;
 
   /* 背景光斑 */
-  --bg: #eef2f8;
-  --blob-1: #b9d7ff;
-  --blob-2: #d9c8ff;
-  --blob-3: #bfeee6;
-  --blob-4: #ffd9ea;
+  --bg: #f4f4f6;
+  --blob-1: #e6e8ee;
+  --blob-2: #ececf1;
+  --blob-3: #e3e7ee;
+  --blob-4: #f0f0f3;
 
   /* 尺寸与动效 */
   --r-sm: 12px;
@@ -72,26 +72,26 @@
     --lens-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.35);
     --field: rgba(12, 14, 20, 0.55);
     --scrim: rgba(0, 0, 0, 0.6);
-    --accent: #8ab8ff;
+    --accent: #f3f5f9;
     --danger: #ff8478;
     --focus: #8ab4ff;
-    --bg: #0e1118;
-    --blob-1: #1c3f7a;
-    --blob-2: #3d2a73;
-    --blob-3: #124a45;
-    --blob-4: #5a2445;
+    --bg: #101114;
+    --blob-1: #1b1d23;
+    --blob-2: #17181d;
+    --blob-3: #1e2026;
+    --blob-4: #15161a;
     --code-bg: rgba(255, 255, 255, 0.12);
     --warn-bg: rgba(247, 207, 29, 0.18);
   }
 }
 
 /* ---------- 可选配色（在设置里切换，存在这台手机上）---------- */
-[data-theme=plain] { --bg: #f4f4f6; --blob-1: #e6e8ee; --blob-2: #ececf1; --blob-3: #e3e7ee; --blob-4: #f0f0f3; --accent: #171a21; }
+[data-theme=sky] { --bg: #eef2f8; --blob-1: #b9d7ff; --blob-2: #d9c8ff; --blob-3: #bfeee6; --blob-4: #ffd9ea; --accent: #0b63e6; }
 [data-theme=rose] { --bg: #f9eef3; --blob-1: #ffc9de; --blob-2: #e3ccff; --blob-3: #ffd9c9; --blob-4: #f6d3f0; --accent: #b82b7c; }
 [data-theme=mint] { --bg: #ecf6f2; --blob-1: #b8ecd9; --blob-2: #bfe3f7; --blob-3: #dff2b9; --blob-4: #c9f0ea; --accent: #0b7560; }
 [data-theme=warm] { --bg: #f6efe4; --blob-1: #ffd27a; --blob-2: #ff9d8a; --blob-3: #a9c9ff; --blob-4: #ffe9b8; --accent: #1c1a17; }
 @media (prefers-color-scheme: dark) {
-  [data-theme=plain] { --bg: #101114; --blob-1: #1b1d23; --blob-2: #17181d; --blob-3: #1e2026; --blob-4: #15161a; --accent: #f3f5f9; }
+  [data-theme=sky] { --bg: #0e1118; --blob-1: #1c3f7a; --blob-2: #3d2a73; --blob-3: #124a45; --blob-4: #5a2445; --accent: #8ab8ff; }
   [data-theme=rose] { --bg: #150e13; --blob-1: #6a2147; --blob-2: #41296e; --blob-3: #6a3320; --blob-4: #4d1f4a; --accent: #ff9ccb; }
   [data-theme=mint] { --bg: #0c1412; --blob-1: #0f4a3b; --blob-2: #143f5c; --blob-3: #33491a; --blob-4: #0f4744; --accent: #7fe3c6; }
   [data-theme=warm] { --bg: #14110f; --blob-1: #6b4a12; --blob-2: #7a2a22; --blob-3: #1f3a6e; --blob-4: #4a3a1a; --accent: #f6f2ea; }
