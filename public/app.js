@@ -58,7 +58,7 @@ function renderHeader() {
   const t = state.today;
   const wd = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][new Date(Date.UTC(t.y, t.m - 1, t.d)).getUTCDay()];
   $('today').textContent = `${t.m}月${t.d}日 ${wd}`;
-  $('who').innerHTML = person(me) ? `${chip(me)}${esc(nameOf(me))}` : '设置';
+  $('who').innerHTML = (person(me) ? `${chip(me)}${esc(nameOf(me))}` : '设置') + '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>';
 }
 
 function itemHtml(i) {
@@ -354,6 +354,7 @@ function openWho() {
   $('whoDlg').showModal();
 }
 $('who').addEventListener('click', openWho);
+$('settingsBtn').addEventListener('click', openWho);
 $('whoForm').addEventListener('submit', async (e) => {
   if (draft.some((p) => !p.name.trim())) { e.preventDefault(); toast('每个人都要有名字，或者把空的那位删掉'); return; }
   me = document.querySelector('input[name=me]:checked').value;

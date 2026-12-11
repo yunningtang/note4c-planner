@@ -315,3 +315,6 @@ dialog .sect { margin-top: 24px; }
 .filebtn input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
 .filebtn:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
 .filebtn:active { transform: scale(0.96); }
+.who { display: inline-flex; align-items: center; gap: 8px; }
+.who .ic { width: 18px; height: 18px; opacity: 0.6; }
+.wide { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin: 16px 0 8px; }
