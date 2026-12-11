@@ -115,3 +115,42 @@ $('restore').onclick = busy(async () => {
     say('restoreMsg', `恢复失败：${e.message || e}`, 'bad');
   }
 });
+
+// ---- 看设备启动日志：普通串口，115200。用 RTS 拉一下复位，让它从头启动 ----
+let monPort = null, monReader = null;
+async function monClose() {
+  try { if (monReader) await monReader.cancel(); } catch {}
+  try { if (monPort) await monPort.close(); } catch {}
+  monPort = null; monReader = null;
+  $('monStop').hidden = true; $('mon').disabled = false;
+}
+$('monStop').onclick = monClose;
+$('monCopy').onclick = async () => { await navigator.clipboard.writeText($('monLog').textContent); $('monCopy').textContent = '已复制'; };
+$('mon').onclick = async () => {
+  const box = $('monLog');
+  try {
+    if (loader) { try { await loader.transport.disconnect(); } catch {} loader = null; say('chip', ''); refresh(); }
+    monPort = await navigator.serial.requestPort();
+    await monPort.open({ baudRate: 115200 });
+    box.hidden = false; box.textContent = ''; $('monCopy').hidden = false; $('monCopy').textContent = '复制日志';
+    $('monStop').hidden = false; $('mon').disabled = true;
+    try {
+      await monPort.setSignals({ dataTerminalReady: false, requestToSend: true });
+      await new Promise((r) => setTimeout(r, 120));
+      await monPort.setSignals({ dataTerminalReady: false, requestToSend: false });
+    } catch {}
+    const dec = new TextDecoder();
+    monReader = monPort.readable.getReader();
+    for (;;) {
+      const { value, done } = await monReader.read();
+      if (done) break;
+      box.textContent = (box.textContent + dec.decode(value, { stream: true })).slice(-60000);
+      box.scrollTop = box.scrollHeight;
+    }
+  } catch (e) {
+    box.hidden = false;
+    box.textContent += `\n[连接断开或没连上：${e.message || e}。设备重启时断开是正常的，再点一次按钮重新连。]\n`;
+  }
+  try { if (monReader) monReader.releaseLock(); } catch {}
+  await monClose();
+};
