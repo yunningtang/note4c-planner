@@ -52,6 +52,10 @@
     <h2 id="pagesLbl">冰箱上的页面</h2>
     <div id="pageTabs" class="seg tabs" role="tablist" aria-labelledby="pagesLbl"></div>
     <img id="screen" class="screen" width="400" height="300" alt="冰箱屏幕预览">
+    <div id="photoRow" class="photoRow" hidden>
+      <label class="filebtn"><input type="file" id="photoFile" accept="image/*"><span id="photoPick">选一张照片</span></label>
+      <button type="button" id="photoDel">删除照片</button>
+    </div>
     <label class="toggle" id="pageOnRow"><input type="checkbox" id="pageOn"><span>在冰箱上显示这一页</span></label>
     <p class="hint" id="pageHint"></p>
     <p id="device" class="hint"></p>

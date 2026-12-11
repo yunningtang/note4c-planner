@@ -108,7 +108,7 @@ function renderDevice() {
 }
 
 // ---- 冰箱上的页面：预览每一页，决定哪些页出现在冰箱上 ----
-const PAGE_LIST = [['plan', '计划'], ['week', '七天'], ['month', '月历']];
+const PAGE_LIST = [['plan', '计划'], ['week', '七天'], ['photo', '照片']];
 let viewPage = 'plan';
 const pagesOn = () => ['plan', ...(state.settings.pages || []).filter((p) => p !== 'plan')];
 function renderPages() {
@@ -118,6 +118,9 @@ function renderPages() {
   $('pageOn').checked = on.includes(viewPage);
   $('pageOn').disabled = viewPage === 'plan';
   $('pageOnRow').querySelector('span').textContent = viewPage === 'plan' ? '"计划"页一直显示' : '在冰箱上显示这一页';
+  $('photoRow').hidden = viewPage !== 'photo';
+  $('photoDel').hidden = !state.settings.photo;
+  $('photoPick').textContent = state.settings.photo ? '换一张照片' : '选一张照片';
   $('pageHint').textContent = on.length > 1
     ? `冰箱上有 ${on.length} 页（带绿点的）。按侧面下键翻到下一页，按正面圆键翻回上一页，每次翻页屏幕会闪十几秒。`
     : '现在冰箱上只有"计划"一页。切到别的页面打开开关，就能用按键翻页。';
@@ -133,6 +136,64 @@ $('pageOn').addEventListener('change', async () => {
   const pages = PAGE_LIST.map(([id]) => id).filter((id) => set.has(id));
   try { await api('/api/settings', 'PUT', { pages }); state.settings.pages = pages; } catch (err) { toast(err.message); }
   renderPages();
+});
+
+// ---- 照片：在手机上裁成 400×300，再抖动成黑白黄红四色，传 30000 字节上去 ----
+const PAL = [[0, 0, 0], [255, 255, 255], [255, 225, 0], [215, 25, 25]];
+function ditherPhoto(img) {
+  const W = 400, H = 300;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  const sw = img.naturalWidth, sh = img.naturalHeight;
+  const k = Math.max(W / sw, H / sh), cw = W / k, ch = H / k;   // 居中裁满
+  ctx.drawImage(img, (sw - cw) / 2, (sh - ch) / 2, cw, ch, 0, 0, W, H);
+  const d = ctx.getImageData(0, 0, W, H).data;
+  const buf = new Float32Array(W * H * 3);
+  for (let i = 0; i < W * H; i++) for (let j = 0; j < 3; j++) {
+    buf[i * 3 + j] = Math.min(255, Math.max(0, (d[i * 4 + j] - 128) * 1.15 + 134));   // 墨水屏偏暗，稍微提亮加对比
+  }
+  const out = new Uint8Array(W * H / 4);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x, r = buf[i * 3], g = buf[i * 3 + 1], b = buf[i * 3 + 2];
+    let best = 0, bd = Infinity;
+    for (let p = 0; p < 4; p++) {
+      const dr = r - PAL[p][0], dg = g - PAL[p][1], db = b - PAL[p][2];
+      const dist = dr * dr * 0.3 + dg * dg * 0.59 + db * db * 0.11;
+      if (dist < bd) { bd = dist; best = p; }
+    }
+    out[i >> 2] |= best << (6 - (i & 3) * 2);
+    const e = [r - PAL[best][0], g - PAL[best][1], b - PAL[best][2]];
+    const spread = (xx, yy, f) => {
+      if (xx < 0 || xx >= W || yy >= H) return;
+      const q = (yy * W + xx) * 3;
+      buf[q] += e[0] * f; buf[q + 1] += e[1] * f; buf[q + 2] += e[2] * f;
+    };
+    spread(x + 1, y, 7 / 16); spread(x - 1, y + 1, 3 / 16); spread(x, y + 1, 5 / 16); spread(x + 1, y + 1, 1 / 16);
+  }
+  let bin = '';
+  for (let i = 0; i < out.length; i += 8192) bin += String.fromCharCode.apply(null, out.subarray(i, i + 8192));
+  return btoa(bin);
+}
+$('photoFile').addEventListener('change', async () => {
+  const f = $('photoFile').files[0];
+  $('photoFile').value = '';
+  if (!f) return;
+  const url = URL.createObjectURL(f);
+  try {
+    const img = new Image();
+    await new Promise((ok, no) => { img.onload = ok; img.onerror = () => no(new Error('这张图片打不开，换一张试试')); img.src = url; });
+    $('photoPick').textContent = '正在上传…';
+    const r = await api('/api/photo', 'PUT', { data: ditherPhoto(img) });
+    state.settings.photo = { at: r.at };
+    toast('照片已传上去');
+  } catch (err) { toast(err.message); }
+  URL.revokeObjectURL(url);
+  renderPages(); refreshScreen();
+});
+$('photoDel').addEventListener('click', async () => {
+  if (!confirm('删除冰箱上的照片？')) return;
+  try { await api('/api/photo', 'DELETE'); state.settings.photo = null; } catch (err) { toast(err.message); }
+  renderPages(); refreshScreen();
 });
 
 function refreshScreen() {

@@ -59,14 +59,14 @@ test('时区', () => {
 
 import { nextPage, enabledPages } from '../lib/render.js';
 test('按键翻页', () => {
-  const s = { pages: ['plan', 'week', 'month'] };
+  const s = { pages: ['plan', 'week', 'photo'] };
   assert.equal(nextPage(s, 'plan', 'EXT1'), 'week');
-  assert.equal(nextPage(s, 'month', 'EXT1'), 'plan');
-  assert.equal(nextPage(s, 'plan', 'EXT0'), 'month');
+  assert.equal(nextPage(s, 'photo', 'EXT1'), 'plan');
+  assert.equal(nextPage(s, 'plan', 'EXT0'), 'photo');
   assert.equal(nextPage(s, 'week', 'timer'), 'week');
   assert.equal(nextPage(s, undefined, 'timer'), 'plan');
   assert.equal(nextPage({ pages: ['plan'] }, 'plan', 'EXT1'), 'plan');
   // 当前页被关掉后回到第一页
-  assert.equal(nextPage({ pages: ['plan', 'month'] }, 'week', 'timer'), 'plan');
-  assert.deepEqual(enabledPages({ pages: ['month'] }), ['plan', 'month']);
+  assert.equal(nextPage({ pages: ['plan', 'photo'] }, 'week', 'timer'), 'plan');
+  assert.deepEqual(enabledPages({ pages: ['photo'] }), ['plan', 'photo']);
 });
